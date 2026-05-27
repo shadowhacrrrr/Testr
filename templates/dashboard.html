@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SHADOW OFFICIAL &#128081; | Command Center</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#050510;min-height:100vh;font-family:'Rajdhani',sans-serif;color:#fff;overflow-x:hidden}
+
+/* Background */
+.bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;
+background:radial-gradient(ellipse at 50% 0%,rgba(102,126,234,0.08) 0%,transparent 50%),
+radial-gradient(ellipse at 0% 100%,rgba(118,75,162,0.05) 0%,transparent 40%)}
+
+.orb{position:fixed;border-radius:50%;filter:blur(100px);z-index:0;pointer-events:none}
+.orb-1{width:500px;height:500px;background:rgba(102,126,234,0.08);top:-10%;right:-10%}
+.orb-2{width:400px;height:400px;background:rgba(240,147,251,0.05);bottom:-10%;left:-10%}
+
+.particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.particle{position:absolute;width:2px;height:2px;background:rgba(102,126,234,0.4);border-radius:50%;animation:float 15s infinite}
+@keyframes float{0%,100%{transform:translateY(100vh);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-100vh);opacity:0}}
+
+/* Sidebar */
+.sidebar{position:fixed;left:0;top:0;width:280px;height:100vh;background:rgba(12,12,28,0.95);
+border-right:1px solid rgba(102,126,234,0.08);z-index:100;backdrop-filter:blur(30px);
+transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);overflow-y:auto}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(102,126,234,0.2);border-radius:2px}
+
+.sidebar-header{padding:30px 25px;border-bottom:1px solid rgba(102,126,234,0.08);position:relative}
+.sidebar-header::after{content:'';position:absolute;bottom:-1px;left:0;width:60px;height:1px;
+background:linear-gradient(90deg,#667eea,transparent)}
+
+.sidebar-header .logo{display:flex;align-items:center;gap:14px}
+.sidebar-header .logo i{font-size:28px;color:#667eea;animation:logoIconPulse 3s ease-in-out infinite}
+@keyframes logoIconPulse{0%,100%{filter:drop-shadow(0 0 5px rgba(102,126,234,0.5))}50%{filter:drop-shadow(0 0 15px rgba(102,126,234,0.8))}}
+.sidebar-header .logo-text h2{font-family:'Orbitron',sans-serif;font-size:14px;letter-spacing:3px;font-weight:800}
+.sidebar-header .logo-text h2 span{color:#667eea;text-shadow:0 0 20px rgba(102,126,234,0.5)}
+.sidebar-header .logo-text p{font-size:9px;color:rgba(255,255,255,0.3);letter-spacing:4px;text-transform:uppercase;margin-top:4px}
+
+.nav-menu{padding:25px 18px}
+.nav-item{display:flex;align-items:center;gap:14px;padding:16px 18px;margin-bottom:6px;
+border-radius:12px;cursor:pointer;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+color:rgba(255,255,255,0.35);font-family:'Orbitron',sans-serif;font-size:11px;
+letter-spacing:1.5px;text-transform:uppercase;border:1px solid transparent;position:relative;overflow:hidden}
+.nav-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#667eea,#764ba2);
+border-radius:0 3px 3px 0;opacity:0;transition:opacity 0.3s}
+.nav-item:hover,.nav-item.active{background:rgba(102,126,234,0.06);color:#667aea;border-color:rgba(102,126,234,0.12)}
+.nav-item:hover::before,.nav-item.active::before{opacity:1}
+.nav-item i{width:22px;text-align:center;font-size:15px;transition:all 0.3s}
+.nav-item:hover i,.nav-item.active i{transform:scale(1.1)}
+.nav-item .badge{margin-left:auto;background:rgba(255,50,100,0.12);color:#ff3264;
+padding:3px 10px;border-radius:20px;font-size:10px;font-family:'JetBrains Mono',monospace;border:1px solid rgba(255,50,100,0.2)}
+
+.sidebar-footer{position:sticky;bottom:0;left:0;right:0;padding:25px 20px;
+background:linear-gradient(to top,rgba(12,12,28,0.98),rgba(12,12,28,0.8));
+backdrop-filter:blur(20px);border-top:1px solid rgba(102,126,234,0.08)}
+.user-info{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.user-avatar{width:42px;height:42px;border-radius:50%;
+background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;
+font-family:'Orbitron',sans-serif;font-size:16px;font-weight:800;color:#fff;
+box-shadow:0 0 20px rgba(102,126,234,0.3);border:2px solid rgba(102,126,234,0.2)}
+.user-details p{font-size:14px;font-weight:700;letter-spacing:0.5px}
+.user-details span{font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:2px;text-transform:uppercase}
+.logout-btn{width:100%;padding:12px;background:rgba(255,50,100,0.06);border:1px solid rgba(255,50,100,0.15);
+color:#ff3264;border-radius:10px;font-family:'Orbitron',sans-serif;font-size:10px;
+letter-spacing:3px;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:8px}
+.logout-btn:hover{background:rgba(255,50,100,0.12);box-shadow:0 5px 20px rgba(255,50,100,0.2);transform:translateY(-1px)}
+
+/* Main Content */
+.main-content{margin-left:280px;padding:30px;position:relative;z-index:1;min-height:100vh;transition:margin-left 0.4s}
+.page-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;flex-wrap:wrap;gap:15px}
+.page-header h1{font-family:'Orbitron',sans-serif;font-size:22px;letter-spacing:4px;font-weight:800}
+.page-header h1 span{color:#667eea;text-shadow:0 0 20px rgba(102,126,234,0.4)}
+.page-header .live-indicator{display:flex;align-items:center;gap:10px;
+padding:8px 16px;background:rgba(0,255,136,0.06);border:1px solid rgba(0,255,136,0.15);
+border-radius:20px;color:#00ff88;font-size:10px;letter-spacing:2px;font-family:'Orbitron',sans-serif}
+.page-header .live-dot{width:8px;height:8px;background:#00ff88;border-radius:50%;
+animation:livePulse 2s ease-in-out infinite;box-shadow:0 0 10px rgba(0,255,136,0.5)}
+@keyframes livePulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+
+.menu-toggle{display:none;position:fixed;top:20px;left:20px;z-index:200;width:45px;height:45px;
+background:rgba(12,12,28,0.9);border:1px solid rgba(102,126,234,0.2);border-radius:12px;
+color:#667eea;align-items:center;justify-content:center;cursor:pointer;font-size:16px;
+backdrop-filter:blur(20px);transition:all 0.3s}
+.menu-toggle:hover{background:rgba(102,126,234,0.1);box-shadow:0 0 20px rgba(102,126,234,0.2)}
+
+/* Stats Grid */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:30px}
+.stat-card{background:rgba(18,18,38,0.8);border:1px solid rgba(102,126,234,0.06);border-radius:16px;
+padding:24px 20px;text-align:center;transition:all 0.4s cubic-bezier(0.4,0,0.2,1);position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+background:linear-gradient(90deg,transparent,var(--card-color),transparent);opacity:0;transition:opacity 0.3s}
+.stat-card:hover{border-color:rgba(102,126,234,0.15);transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,0.3)}
+.stat-card:hover::before{opacity:1}
+.stat-card:nth-child(1){--card-color:#667eea}
+.stat-card:nth-child(2){--card-color:#f093fb}
+.stat-card:nth-child(3){--card-color:#00ff88}
+.stat-card:nth-child(4){--card-color:#ffc800}
+.stat-card:nth-child(5){--card-color:#00c8ff}
+.stat-card:nth-child(6){--card-color:#ff6b6b}
+.stat-card:nth-child(7){--card-color:#a855f7}
+.stat-card:nth-child(8){--card-color:#22d3ee}
+
+.stat-icon{font-size:24px;margin-bottom:10px;filter:drop-shadow(0 0 8px var(--card-color))}
+.stat-value{font-family:'Orbitron',sans-serif;font-size:32px;font-weight:800;margin-bottom:6px;color:var(--card-color);text-shadow:0 0 20px var(--card-color)}
+.stat-label{color:rgba(255,255,255,0.35);font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.stat-change{font-size:11px;color:rgba(0,255,136,0.7);margin-top:6px;font-family:'JetBrains Mono',monospace}
+
+/* Content Section */
+.content-section{background:rgba(18,18,38,0.8);border:1px solid rgba(102,126,234,0.06);
+border-radius:16px;padding:24px;margin-bottom:24px;transition:all 0.3s}
+.content-section:hover{border-color:rgba(102,126,234,0.1)}
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;flex-wrap:wrap;gap:12px}
+.section-header h2{font-family:'Orbitron',sans-serif;font-size:14px;letter-spacing:3px;display:flex;align-items:center;gap:12px;font-weight:700}
+.section-header h2 i{color:#667eea;font-size:16px}
+
+/* Buttons */
+.btn{padding:12px 20px;border-radius:12px;font-family:'Orbitron',sans-serif;font-size:10px;
+letter-spacing:2px;text-transform:uppercase;cursor:pointer;border:none;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.btn-primary{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;box-shadow:0 4px 15px rgba(102,126,234,0.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(102,126,234,0.4)}
+.btn-danger{background:rgba(255,50,100,0.08);border:1px solid rgba(255,50,100,0.2);color:#ff3264}
+.btn-danger:hover{background:rgba(255,50,100,0.15);box-shadow:0 5px 20px rgba(255,50,100,0.2)}
+.btn-success{background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.2);color:#00ff88}
+.btn-success:hover{background:rgba(0,255,136,0.15);box-shadow:0 5px 20px rgba(0,255,136,0.2)}
+.btn-secondary{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.5)}
+.btn-secondary:hover{border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.8)}
+
+/* Templates */
+.template-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.template-card{background:rgba(18,18,38,0.8);border:1px solid rgba(102,126,234,0.06);border-radius:16px;
+padding:24px 16px;text-align:center;cursor:pointer;transition:all 0.4s cubic-bezier(0.4,0,0.2,1);position:relative;overflow:hidden}
+.template-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+background:linear-gradient(90deg,#667eea,#764ba2);transform:scaleX(0);transition:transform 0.3s}
+.template-card:hover{border-color:rgba(102,126,234,0.2);transform:translateY(-4px);box-shadow:0 15px 35px rgba(0,0,0,0.3)}
+.template-card:hover::after{transform:scaleX(1)}
+.template-card.selected{border-color:#667eea;background:rgba(102,126,234,0.08);box-shadow:0 0 30px rgba(102,126,234,0.15)}
+.template-card.selected::after{transform:scaleX(1)}
+.template-icon{font-size:36px;margin-bottom:10px;transition:transform 0.3s}
+.template-card:hover .template-icon{transform:scale(1.15)}
+.template-name{font-size:12px;color:rgba(255,255,255,0.6);font-weight:500}
+.template-desc{font-size:9px;color:rgba(255,255,255,0.25);margin-top:4px;letter-spacing:1px}
+
+/* Input */
+.input-group{display:flex;gap:12px;margin-bottom:18px}
+.input-group input{flex:1;padding:14px 18px;background:rgba(255,255,255,0.03);border:1px solid rgba(102,126,234,0.12);
+border-radius:12px;color:#fff;font-size:14px;outline:none;transition:all 0.3s;font-family:'Rajdhani',sans-serif}
+.input-group input:focus{border-color:rgba(102,126,234,0.4);box-shadow:0 0 20px rgba(102,126,234,0.1);background:rgba(102,126,234,0.03)}
+.input-group input::placeholder{color:rgba(255,255,255,0.2)}
+
+/* Generated Link Box */
+.gen-box{background:rgba(102,126,234,0.04);border:1px solid rgba(102,126,234,0.12);border-radius:14px;padding:20px;
+animation:genBoxIn 0.5s ease-out;display:none}
+.gen-box.show{display:block}
+@keyframes genBoxIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.gen-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.gen-tag{padding:6px 14px;border-radius:20px;font-size:10px;font-family:'Orbitron',sans-serif;letter-spacing:1px;
+background:rgba(102,126,234,0.12);color:#667eea;border:1px solid rgba(102,126,234,0.2)}
+.gen-url{width:100%;background:rgba(255,255,255,0.03);border:1px solid rgba(102,126,234,0.15);
+border-radius:10px;padding:12px;color:#667eea;font-family:'JetBrains Mono',monospace;font-size:12px;
+outline:none;margin-bottom:12px;word-break:break-all}
+
+/* Links Table */
+.links-table{width:100%;border-collapse:collapse}
+.links-table th{padding:14px 16px;text-align:left;font-family:'Orbitron',sans-serif;font-size:10px;
+letter-spacing:2px;color:rgba(255,255,255,0.4);text-transform:uppercase;border-bottom:1px solid rgba(102,126,234,0.1)}
+.links-table td{padding:16px;border-bottom:1px solid rgba(255,255,255,0.03);font-size:13px}
+.links-table tr:hover td{background:rgba(102,126,234,0.03)}
+.link-status{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;font-size:10px;font-weight:600}
+.status-active{background:rgba(0,255,136,0.08);color:#00ff88;border:1px solid rgba(0,255,136,0.15)}
+.status-paused{background:rgba(255,200,0,0.08);color:#ffc800;border:1px solid rgba(255,200,0,0.15)}
+.link-actions{display:flex;gap:8px}
+.link-actions button{padding:8px 12px;border-radius:8px;border:none;cursor:pointer;font-size:12px;transition:all 0.3s}
+.link-actions .btn-copy{background:rgba(102,126,234,0.08);color:#667eea;border:1px solid rgba(102,126,234,0.15)}
+.link-actions .btn-copy:hover{background:rgba(102,126,234,0.15)}
+.link-actions .btn-delete{background:rgba(255,50,100,0.08);color:#ff3264;border:1px solid rgba(255,50,100,0.15)}
+.link-actions .btn-delete:hover{background:rgba(255,50,100,0.15)}
+
+/* Capture Cards */
+.capture-card{background:rgba(18,18,38,0.8);border:1px solid rgba(102,126,234,0.06);border-radius:18px;
+padding:24px;margin-bottom:18px;transition:all 0.4s cubic-bezier(0.4,0,0.2,1);position:relative;overflow:hidden}
+.capture-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;
+background:linear-gradient(180deg,#667eea,#764ba2);opacity:0;transition:opacity 0.3s}
+.capture-card:hover{border-color:rgba(102,126,234,0.15);transform:translateX(4px);box-shadow:0 10px 30px rgba(0,0,0,0.2)}
+.capture-card:hover::before{opacity:1}
+
+.capture-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.capture-tags{display:flex;gap:8px;flex-wrap:wrap}
+.capture-tag{padding:5px 14px;border-radius:20px;font-size:10px;font-family:'Orbitron',sans-serif;letter-spacing:1px;font-weight:600}
+.tag-purple{background:rgba(102,126,234,0.1);color:#667eea;border:1px solid rgba(102,126,234,0.2)}
+.tag-blue{background:rgba(0,200,255,0.1);color:#00c8ff;border:1px solid rgba(0,200,255,0.2)}
+.tag-green{background:rgba(0,255,136,0.1);color:#00ff88;border:1px solid rgba(0,255,136,0.2)}
+.tag-red{background:rgba(255,50,100,0.1);color:#ff3264;border:1px solid rgba(255,50,100,0.2)}
+.tag-orange{background:rgba(255,200,0,0.1);color:#ffc800;border:1px solid rgba(255,200,0,0.2)}
+.tag-gray{background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.1)}
+
+.capture-time{color:rgba(255,255,255,0.3);font-size:11px;font-family:'JetBrains Mono',monospace}
+.capture-ip{font-family:'JetBrains Mono',monospace;font-size:15px;color:#ffc800;margin-bottom:6px;font-weight:600}
+.capture-location{color:rgba(255,255,255,0.45);font-size:13px;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.capture-device{background:rgba(102,126,234,0.04);border:1px solid rgba(102,126,234,0.08);border-radius:10px;
+padding:12px 16px;font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.capture-creds{background:rgba(0,255,136,0.04);border:1px solid rgba(0,255,136,0.08);border-radius:10px;
+padding:12px 16px;font-size:12px;color:#00ff88;margin-bottom:12px;font-family:'JetBrains Mono',monospace}
+
+/* Photos */
+.capture-photos{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+.capture-photos .photo-thumb{width:100%;height:80px;object-fit:cover;border-radius:10px;
+border:1px solid rgba(102,126,234,0.15);cursor:pointer;transition:all 0.3s}
+.capture-photos .photo-thumb:hover{transform:scale(1.08);box-shadow:0 8px 20px rgba(102,126,234,0.3);border-color:rgba(102,126,234,0.4)}
+
+/* Audio */
+.capture-audio{background:rgba(255,50,100,0.04);border:1px solid rgba(255,50,100,0.08);border-radius:10px;padding:10px 16px;margin-bottom:12px}
+.capture-audio audio{width:100%;height:36px;filter:invert(1) hue-rotate(180deg)}
+
+.map-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;
+background:rgba(255,50,100,0.08);border:1px solid rgba(255,50,100,0.15);color:#ff3264;
+border-radius:10px;cursor:pointer;font-size:11px;font-family:'Orbitron',sans-serif;
+letter-spacing:1px;transition:all 0.3s;text-decoration:none;font-weight:600}
+.map-btn:hover{background:rgba(255,50,100,0.15);box-shadow:0 5px 20px rgba(255,50,100,0.2);transform:translateY(-2px)}
+
+/* Lightbox */
+.lightbox-overlay{position:fixed;inset:0;background:rgba(5,5,16,0.95);backdrop-filter:blur(20px);
+z-index:3000;display:none;align-items:center;justify-content:center;flex-direction:column;padding:20px}
+.lightbox-overlay.active{display:flex}
+.lightbox-img{max-width:90%;max-height:75vh;border-radius:14px;border:2px solid rgba(102,126,234,0.3);
+box-shadow:0 30px 60px rgba(0,0,0,0.5);animation:lightboxIn 0.3s ease-out}
+@keyframes lightboxIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+.lightbox-actions{display:flex;gap:15px;margin-top:24px}
+.lightbox-btn{padding:14px 28px;border-radius:12px;font-family:'Orbitron',sans-serif;font-size:12px;
+letter-spacing:2px;cursor:pointer;border:none;transition:all 0.3s;text-decoration:none;display:inline-flex;align-items:center;gap:10px;font-weight:600}
+.lightbox-close{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff}
+.lightbox-close:hover{background:rgba(255,255,255,0.15)}
+.lightbox-download{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff}
+.lightbox-download:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(102,126,234,0.4)}
+.lightbox-counter{color:rgba(255,255,255,0.4);font-size:13px;margin-bottom:18px;font-family:'Orbitron',sans-serif;letter-spacing:2px}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(5,5,16,0.9);backdrop-filter:blur(20px);
+z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.active{display:flex}
+.modal{background:rgba(15,15,35,0.95);border:1px solid rgba(102,126,234,0.12);border-radius:20px;
+padding:30px;width:100%;max-width:750px;animation:modalIn 0.4s cubic-bezier(0.4,0,0.2,1);max-height:90vh;overflow-y:auto}
+.modal::-webkit-scrollbar{width:6px}
+.modal::-webkit-scrollbar-thumb{background:rgba(102,126,234,0.2);border-radius:3px}
+@keyframes modalIn{from{opacity:0;transform:scale(0.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal h3{font-family:'Orbitron',sans-serif;font-size:18px;margin-bottom:24px;display:flex;align-items:center;gap:12px;font-weight:700}
+.modal h3 i{color:#667eea;font-size:20px}
+
+.photo-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-bottom:18px}
+.photo-gallery img{width:100%;height:120px;object-fit:cover;border-radius:12px;border:1px solid rgba(102,126,234,0.15);cursor:pointer;transition:all 0.3s}
+.photo-gallery img:hover{transform:scale(1.05);box-shadow:0 8px 20px rgba(102,126,234,0.2)}
+
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.detail-item{background:rgba(255,255,255,0.02);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);transition:all 0.3s}
+.detail-item:hover{border-color:rgba(102,126,234,0.1);background:rgba(102,126,234,0.02)}
+.detail-item label{font-size:9px;color:rgba(255,255,255,0.3);letter-spacing:3px;text-transform:uppercase;
+font-family:'Orbitron',sans-serif;display:block;margin-bottom:6px}
+.detail-item p{font-family:'JetBrains Mono',monospace;font-size:12px;color:#667eea;word-break:break-all}
+
+.modal-actions{display:flex;gap:12px;margin-top:24px}
+.modal-actions .btn{flex:1;justify-content:center}
+
+/* Loading */
+.loading-overlay{position:fixed;inset:0;background:rgba(5,5,16,0.95);z-index:2000;
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:25px}
+.loading-overlay.hidden{display:none}
+.loading-ring{width:60px;height:60px;border:3px solid rgba(102,126,234,0.1);border-top-color:#667eea;
+border-radius:50%;animation:spin 1s linear infinite;position:relative}
+.loading-ring::before{content:'';position:absolute;inset:-10px;border:2px solid transparent;
+border-top-color:rgba(118,75,162,0.2);border-radius:50%;animation:spin 2s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-family:'Orbitron',sans-serif;font-size:13px;letter-spacing:6px;color:#667eea;
+animation:textPulse 1.5s ease-in-out infinite}
+@keyframes textPulse{0%,100%{opacity:0.4}50%{opacity:1}}
+
+/* Empty State */
+.empty-state{text-align:center;padding:60px 20px;color:rgba(255,255,255,0.25)}
+.empty-state i{font-size:50px;margin-bottom:20px;display:block;color:rgba(102,126,234,0.2)}
+.empty-state p{font-size:14px;letter-spacing:1px}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(102,126,234,0.15);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:rgba(102,126,234,0.3)}
+
+/* Animations */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.animate-in{animation:fadeInUp 0.6s ease-out}
+
+/* Responsive */
+@media(max-width:1024px){.stats-grid{grid-template-columns:repeat(2,1fr)}.template-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:768px){
+.sidebar{transform:translateX(-100%);width:260px}
+.sidebar.open{transform:translateX(0)}
+.main-content{margin-left:0;padding:20px;padding-top:70px}
+.menu-toggle{display:flex}
+.stats-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+.template-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+.capture-photos{grid-template-columns:repeat(4,1fr)}
+.capture-photos .photo-thumb{height:65px}
+.detail-grid{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+.stats-grid{grid-template-columns:repeat(2,1fr)}
+.template-grid{grid-template-columns:repeat(2,1fr)}
+.capture-photos{grid-template-columns:repeat(3,1fr);gap:6px}
+.capture-photos .photo-thumb{height:55px}
+.page-header h1{font-size:16px;letter-spacing:2px}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="particles" id="particles"></div>
+
+<div class="loading-overlay" id="loadingOverlay">
+<div class="loading-ring"></div>
+<div class="loading-text">INITIALIZING SYSTEM...</div>
+</div>
+
+<button class="menu-toggle" id="menuToggle" onclick="toggleSidebar()">
+<i class="fas fa-bars"></i>
+</button>
+
+<div class="sidebar" id="sidebar">
+<div class="sidebar-header">
+<div class="logo">
+<i class="fas fa-shield-halved"></i>
+<div class="logo-text">
+<h2>SHADOW <span>OFFICIAL</span> &#128081;</h2>
+<p>Command Center</p>
+</div>
+</div>
+</div>
+<div class="nav-menu">
+<div class="nav-item active" onclick="showSection('dashboard')">
+<i class="fas fa-chart-line"></i>Dashboard
+</div>
+<div class="nav-item" onclick="showSection('generate')">
+<i class="fas fa-link"></i>Generate Link
+</div>
+<div class="nav-item" onclick="showSection('mylinks')">
+<i class="fas fa-list"></i>My Links
+</div>
+<div class="nav-item" onclick="showSection('captures')">
+<i class="fas fa-camera"></i>Captures
+<span class="badge" id="captureBadge">0</span>
+</div>
+<div class="nav-item" onclick="showSection('settings')">
+<i class="fas fa-cog"></i>Settings
+</div>
+</div>
+<div class="sidebar-footer">
+<div class="user-info">
+<div class="user-avatar" id="userAvatar">U</div>
+<div class="user-details">
+<p id="userName">User</p>
+<span>ADMIN ACCESS</span>
+</div>
+</div>
+<button class="logout-btn" onclick="logout()">
+<i class="fas fa-power-off"></i> TERMINATE SESSION
+</button>
+</div>
+</div>
+
+<div class="main-content">
+<!-- DASHBOARD -->
+<div id="dashboardSection">
+<div class="page-header">
+<h1><i class="fas fa-terminal"></i> COMMAND <span>CENTER</span></h1>
+<div class="live-indicator">
+<div class="live-dot"></div>
+LIVE MONITORING
+</div>
+</div>
+<div class="stats-grid">
+<div class="stat-card animate-in">
+<div class="stat-icon">&#128247;</div>
+<div class="stat-value" id="statPhotos">0</div>
+<div class="stat-label">Photos Captured</div>
+<div class="stat-change" id="photoChange">+0 today</div>
+</div>
+<div class="stat-card animate-in">
+<div class="stat-icon">&#128273;</div>
+<div class="stat-value" id="statCreds">0</div>
+<div class="stat-label">Credentials</div>
+<div class="stat-change" id="credsChange">+0 today</div>
+</div>
+<div class="stat-card animate-in">
+<div class="stat-icon">&#127908;</div>
+<div class="stat-value" id="statAudio">0</div>
+<div class="stat-label">Audio Clips</div>
+<div class="stat-change" id="audioChange">+0 today</div>
+</div>
+<div class="stat-card animate-in">
+<div class="stat-icon">&#127760;</div>
+<div class="stat-value" id="statTotal">0</div>
+<div class="stat-label">Total Captures</div>
+<div class="stat-change" id="totalChange">+0 today</div>
+</div>
+<div class="stat-card animate-in">
+<div class="stat-icon">&#128205;</div>
+<div class="stat-value" id="statGPS">0</div>
+<div class="stat-label">GPS Locations</div>
+</div>
+<div class="stat-card animate-in">
+<div class="stat-icon">&#128246;</div>
+<div class="stat-value" id="statLinks">0</div>
+<div class="stat-label">Active Links</div>
+</div>
+<div class="stat-card animate-in">
+<div class="stat-icon">&#128200;</div>
+<div class="stat-value" id="statClicks">0</div>
+<div class="stat-label">Total Clicks</div>
+</div>
+<div class="stat-card animate-in">
+<div class="stat-icon">&#128161;</div>
+<div class="stat-value" id="statConversion">0%</div>
+<div class="stat-label">Conversion Rate</div>
+</div>
+</div>
+<div class="content-section">
+<div class="section-header">
+<h2><i class="fas fa-bolt"></i> Recent Captures</h2>
+<button class="btn btn-primary" onclick="showSection('captures')">
+<i class="fas fa-eye"></i> View All
+</button>
+</div>
+<div id="recentCaptures">
+<div class="empty-state">
+<i class="fas fa-inbox"></i>
+<p>No captures yet. Generate a link and share it!</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- GENERATE -->
+<div id="generateSection" style="display:none">
+<div class="page-header">
+<h1><i class="fas fa-magic"></i> GENERATE <span>LINK</span></h1>
+</div>
+<div class="content-section">
+<div class="section-header">
+<h2><i class="fas fa-palette"></i> Select Template</h2>
+</div>
+<div class="template-grid" id="templateGrid">
+<!-- Templates will be populated by JS -->
+</div>
+<div class="input-group">
+<input type="text" id="victimName" placeholder="Target name (optional)">
+<button class="btn btn-primary" onclick="generateLink()" style="white-space:nowrap">
+<i class="fas fa-bolt"></i> Generate
+</button>
+</div>
+<div style="margin-bottom:18px">
+<input type="text" id="customDP" placeholder="Custom Profile Picture URL (optional)" 
+style="width:100%;padding:14px 18px;background:rgba(255,255,255,0.03);border:1px solid rgba(102,126,234,0.12);
+border-radius:12px;color:#fff;font-size:14px;outline:none;transition:all 0.3s;font-family:'Rajdhani',sans-serif">
+<p style="color:rgba(255,255,255,0.25);font-size:11px;margin-top:6px">Paste image URL for custom profile picture on fake page</p>
+</div>
+<div class="gen-box" id="generatedLink">
+<div class="gen-header">
+<span class="gen-tag" id="genTemplateTag">NETFLIX</span>
+<span style="color:rgba(255,255,255,0.3);font-size:11px">Tracking URL</span>
+</div>
+<input type="text" id="genLinkUrl" readonly class="gen-url">
+<div style="display:flex;gap:10px">
+<button class="btn btn-primary" onclick="copyGeneratedLink()" style="flex:1">
+<i class="fas fa-copy"></i> Copy Link
+</button>
+<button class="btn btn-success" onclick="openLink()" style="flex:1">
+<i class="fas fa-external-link-alt"></i> Preview
+</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- MY LINKS -->
+<div id="mylinksSection" style="display:none">
+<div class="page-header">
+<h1><i class="fas fa-list"></i> MY <span>LINKS</span></h1>
+</div>
+<div class="content-section">
+<div class="section-header">
+<h2><i class="fas fa-link"></i> Generated Links</h2>
+</div>
+<div id="linksTableContainer">
+<div class="empty-state">
+<i class="fas fa-link"></i>
+<p>No links generated yet. Create your first tracking link!</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- CAPTURES -->
+<div id="capturesSection" style="display:none">
+<div class="page-header">
+<h1><i class="fas fa-camera"></i> CAPTURED <span>DATA</span></h1>
+<div style="display:flex;gap:10px">
+<button class="btn btn-secondary" onclick="refreshCaptures()">
+<i class="fas fa-sync-alt"></i> Refresh
+</button>
+<button class="btn btn-danger" onclick="clearCaptures()">
+<i class="fas fa-trash"></i> Clear All
+</button>
+</div>
+</div>
+<div id="capturesList"></div>
+</div>
+
+<!-- SETTINGS -->
+<div id="settingsSection" style="display:none">
+<div class="page-header">
+<h1><i class="fas fa-cog"></i> SYSTEM <span>SETTINGS</span></h1>
+</div>
+<div class="content-section">
+<div class="section-header">
+<h2><i class="fas fa-info-circle"></i> About SHADOW OFFICIAL</h2>
+</div>
+<p style="color:rgba(255,255,255,0.45);line-height:2;font-size:14px;">
+<strong style="color:#667eea;font-size:16px">SHADOW OFFICIAL &#128081;</strong> is an advanced ethical hacking and security awareness platform designed for authorized penetration testing and security research.<br><br>
+<strong style="color:#667eea">Features:</strong><br>
+&#8226; Generate tracking links with 25+ realistic templates<br>
+&#8226; Capture device information, IP, GPS location<br>
+&#8226; WebRTC-based camera photo capture (up to 8 photos)<br>
+&#8226; Audio recording capture<br>
+&#8226; Credential harvesting (username/password/card details)<br>
+&#8226; Google Maps integration for location viewing<br>
+&#8226; Real-time dashboard with live monitoring<br>
+&#8226; JSON file-based data storage<br>
+&#8226; Admin panel with user management<br><br>
+<strong style="color:#ff3264">Disclaimer:</strong><br>
+This tool is intended for educational and authorized security testing purposes only. Unauthorized use to capture data without explicit consent is illegal and punishable under cybercrime laws. Always obtain proper written authorization before testing.
+</p>
+</div>
+</div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox-overlay" id="lightboxOverlay" onclick="closeLightbox(event)">
+<div class="lightbox-counter" id="lightboxCounter">1 / 5</div>
+<img class="lightbox-img" id="lightboxImg" src="" alt="Capture">
+<div class="lightbox-actions">
+<button class="lightbox-btn lightbox-close" onclick="closeLightboxBtn()">
+<i class="fas fa-times"></i> Close
+</button>
+<a class="lightbox-btn lightbox-download" id="lightboxDownload" href="" download="capture.jpg">
+<i class="fas fa-download"></i> Download
+</a>
+</div>
+</div>
+
+<!-- Detail Modal -->
+<div class="modal-overlay" id="captureModal">
+<div class="modal">
+<h3><i class="fas fa-eye"></i> Capture Detail</h3>
+<div id="captureDetailContent"></div>
+<div class="modal-actions">
+<button class="btn btn-secondary" onclick="closeCaptureModal()">CLOSE</button>
+</div>
+</div>
+</div>
+
+<script>
+// Templates data
+const templates=[
+{id:'netflix',name:'Netflix',icon:'&#127916;',desc:'Streaming'},
+{id:'instagram',name:'Instagram',icon:'&#128247;',desc:'Social'},
+{id:'facebook',name:'Facebook',icon:'&#128172;',desc:'Social'},
+{id:'google',name:'Google',icon:'&#128269;',desc:'Search'},
+{id:'tiktok',name:'TikTok',icon:'&#127925;',desc:'Social'},
+{id:'pubg',name:'PUBG Mobile',icon:'&#128299;',desc:'Gaming'},
+{id:'gaming',name:'Gaming',icon:'&#127918;',desc:'Gaming'},
+{id:'snapchat',name:'Snapchat',icon:'&#128123;',desc:'Social'},
+{id:'wifi',name:'WiFi Login',icon:'&#128246;',desc:'Network'},
+{id:'gpay',name:'Gift Card',icon:'&#127873;',desc:'Payment'},
+{id:'paypal',name:'PayPal',icon:'&#128179;',desc:'Payment'},
+{id:'whatsapp',name:'WhatsApp',icon:'&#128172;',desc:'Messaging'},
+{id:'spotify',name:'Spotify',icon:'&#127925;',desc:'Music'},
+{id:'discord',name:'Discord',icon:'&#128172;',desc:'Chat'},
+{id:'twitter',name:'Twitter/X',icon:'&#128038;',desc:'Social'},
+{id:'youtube',name:'YouTube',icon:'&#127909;',desc:'Video'},
+{id:'amazon',name:'Amazon',icon:'&#128722;',desc:'Shopping'},
+{id:'steam',name:'Steam',icon:'&#127918;',desc:'Gaming'},
+{id:'roblox',name:'Roblox',icon:'&#127918;',desc:'Gaming'},
+{id:'freefire',name:'Free Fire',icon:'&#128299;',desc:'Gaming'},
+{id:'cod',name:'Call of Duty',icon:'&#128299;',desc:'Gaming'},
+{id:'fortnite',name:'Fortnite',icon:'&#127918;',desc:'Gaming'},
+{id:'apple',name:'Apple ID',icon:'&#127822;',desc:'Account'},
+{id:'samsung',name:'Samsung',icon:'&#128241;',desc:'Account'},
+{id:'otp',name:'OTP Verify',icon:'&#128241;',desc:'Security'},
+{id:'bank',name:'Bank Login',icon:'&#127974;',desc:'Banking'},
+{id:'mobilelegends',name:'Mobile Legends',icon:'&#9876;',desc:'Gaming'}
+];
+
+let currentUser=null;
+let selectedTemplate='netflix';
+let currentLightboxPhotos=[];
+let currentLightboxIndex=0;
+let allLinks=[];
+
+// Populate templates
+function populateTemplates(){
+const grid=document.getElementById('templateGrid');
+grid.innerHTML=templates.map(t=>`
+<div class="template-card ${t.id===selectedTemplate?'selected':''}" onclick="selectTemplate('${t.id}')" data-template="${t.id}">
+<div class="template-icon">${t.icon}</div>
+<div class="template-name">${t.name}</div>
+<div class="template-desc">${t.desc}</div>
+</div>
+`).join('');
+}
+
+async function init(){
+try{
+const res=await fetch('/api/user');
+const data=await res.json();
+if(data.success){
+currentUser=data.user;
+document.getElementById('userName').textContent=currentUser.username;
+document.getElementById('userAvatar').textContent=currentUser.username.charAt(0).toUpperCase();
+populateTemplates();
+await loadStats();
+await loadLinks();
+await loadCaptures();
+setTimeout(()=>document.getElementById('loadingOverlay').classList.add('hidden'),1200);
+}else{window.location.href='/login';}
+}catch(err){window.location.href='/login';}
+}
+
+function toggleSidebar(){
+document.getElementById('sidebar').classList.toggle('open');
+}
+
+function showSection(section){
+['dashboard','generate','mylinks','captures','settings'].forEach(s=>{document.getElementById(s+'Section').style.display='none';});
+document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+document.getElementById(section+'Section').style.display='block';
+const idx=['dashboard','generate','mylinks','captures','settings'].indexOf(section);
+document.querySelectorAll('.nav-item')[idx]?.classList.add('active');
+document.getElementById('sidebar').classList.remove('open');
+if(section==='captures')loadCaptures();
+if(section==='mylinks')loadLinks();
+if(section==='dashboard'){loadStats();loadRecentCaptures();}
+}
+
+function selectTemplate(tmpl){
+selectedTemplate=tmpl;
+document.querySelectorAll('.template-card').forEach(c=>c.classList.remove('selected'));
+document.querySelector(`[data-template="${tmpl}"]`)?.classList.add('selected');
+}
+
+async function generateLink(){
+const victimName=document.getElementById('victimName').value.trim();
+const customDP=document.getElementById('customDP').value.trim();
+const btn=event.target.closest('button');
+btn.disabled=true;btn.innerHTML='<i class="fas fa-circle-notch fa-spin"></i> Generating...';
+try{
+const res=await fetch('/api/generate-link',{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({template:selectedTemplate,victim_name:victimName,custom_dp:customDP,
+title:selectedTemplate.charAt(0).toUpperCase()+selectedTemplate.slice(1)})});
+const data=await res.json();
+if(data.success){
+document.getElementById('genTemplateTag').textContent=selectedTemplate.toUpperCase();
+document.getElementById('genLinkUrl').value=data.link.tracking_url;
+document.getElementById('generatedLink').classList.add('show');
+await loadLinks();
+}
+}catch(err){alert('Failed to generate link');}
+finally{btn.disabled=false;btn.innerHTML='<i class="fas fa-bolt"></i> Generate';}
+}
+
+function copyGeneratedLink(){
+const input=document.getElementById('genLinkUrl');
+input.select();
+document.execCommand('copy');
+const btn=input.parentElement.querySelector('.btn-primary');
+btn.innerHTML='<i class="fas fa-check"></i> COPIED!';
+setTimeout(()=>btn.innerHTML='<i class="fas fa-copy"></i> Copy Link',2000);
+}
+
+function openLink(){
+const url=document.getElementById('genLinkUrl').value;
+if(url)window.open(url,'_blank');
+}
+
+async function loadStats(){
+try{
+const res=await fetch('/api/stats');
+const data=await res.json();
+if(data.success){
+const s=data.stats;
+document.getElementById('statPhotos').textContent=s.total_photos;
+document.getElementById('statCreds').textContent=s.total_creds;
+document.getElementById('statAudio').textContent=s.total_audio;
+document.getElementById('statTotal').textContent=s.total_captures;
+document.getElementById('statGPS').textContent=s.total_captures;
+document.getElementById('statLinks').textContent=s.active_links;
+document.getElementById('statClicks').textContent=s.total_clicks;
+document.getElementById('statConversion').textContent=s.conversion_rate+'%';
+document.getElementById('captureBadge').textContent=s.total_captures;
+document.getElementById('photoChange').textContent='+'+s.today_captures+' today';
+document.getElementById('credsChange').textContent='+'+s.today_captures+' today';
+document.getElementById('audioChange').textContent='+'+s.today_captures+' today';
+document.getElementById('totalChange').textContent='+'+s.today_captures+' today';
+}
+}catch(err){}
+}
+
+async function loadLinks(){
+try{
+const res=await fetch('/api/links');
+const data=await res.json();
+if(data.success){
+allLinks=data.links;
+const container=document.getElementById('linksTableContainer');
+if(data.links.length===0){
+container.innerHTML=`<div class="empty-state"><i class="fas fa-link"></i><p>No links generated yet. Create your first tracking link!</p></div>`;
+}else{
+container.innerHTML=`<table class="links-table"><thead><tr><th>Template</th><th>Title</th><th>Clicks</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead><tbody>${data.links.map(link=>`
+<tr>
+<td><span class="capture-tag tag-purple">${link.template?.toUpperCase()||'UNKNOWN'}</span></td>
+<td style="color:rgba(255,255,255,0.7)">${link.title||'Untitled'}</td>
+<td style="font-family:'JetBrains Mono',monospace;color:#667eea">${link.clicks||0}</td>
+<td><span class="link-status ${link.active?'status-active':'status-paused'}"><i class="fas fa-circle" style="font-size:6px"></i> ${link.active?'Active':'Paused'}</span></td>
+<td style="color:rgba(255,255,255,0.3);font-size:11px">${new Date(link.created_at).toLocaleDateString()}</td>
+<td><div class="link-actions">
+<button class="btn-copy" onclick="copyLink('${link.id}')" title="Copy"><i class="fas fa-copy"></i></button>
+<button class="btn-copy" onclick="toggleLink('${link.id}')" title="${link.active?'Pause':'Activate'}"><i class="fas fa-${link.active?'pause':'play'}"></i></button>
+<button class="btn-delete" onclick="deleteLink('${link.id}')" title="Delete"><i class="fas fa-trash"></i></button>
+</div></td>
+</tr>`).join('')}</tbody></table>`;
+}
+}
+}catch(err){}
+}
+
+async function copyLink(linkId){
+const link=allLinks.find(l=>l.id===linkId);
+if(link){
+const baseUrl=window.location.origin;
+const url=`${baseUrl}/t/${linkId}`;
+navigator.clipboard.writeText(url);
+alert('Link copied to clipboard!');
+}
+}
+
+async function toggleLink(linkId){
+try{
+const res=await fetch('/api/toggle-link/'+linkId,{method:'POST'});
+const data=await res.json();
+if(data.success)loadLinks();
+}catch(err){}
+}
+
+async function deleteLink(linkId){
+if(!confirm('Delete this link? All captures will be lost.'))return;
+try{
+const res=await fetch('/api/delete-link/'+linkId,{method:'DELETE'});
+const data=await res.json();
+if(data.success)loadLinks();
+}catch(err){}
+}
+
+async function loadRecentCaptures(){
+try{
+const res=await fetch('/api/captures');
+const data=await res.json();
+if(data.success&&data.captures.length>0){
+document.getElementById('recentCaptures').innerHTML=data.captures.slice(0,3).map(cap=>renderCaptureCard(cap)).join('');
+}
+}catch(err){}
+}
+
+async function loadCaptures(){
+try{
+const res=await fetch('/api/captures');
+const data=await res.json();
+if(data.success){
+const container=document.getElementById('capturesList');
+if(data.captures.length===0){
+container.innerHTML=`<div class="empty-state"><i class="fas fa-camera"></i><p>No captures yet. Generate a link and share it!</p></div>`;
+}else{
+container.innerHTML=data.captures.map(cap=>renderCaptureCard(cap)).join('');
+}
+document.getElementById('captureBadge').textContent=data.captures.length;
+}
+}catch(err){}
+}
+
+function refreshCaptures(){
+loadCaptures();
+loadStats();
+}
+
+function renderCaptureCard(cap){
+const dt=new Date(cap.timestamp).toLocaleString([],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+let loc='Unknown';
+if(cap.location?.city){loc=`${cap.location.city}, ${cap.location.country||''}`;if(cap.location.org)loc+=` | ${cap.location.org}`;}
+else if(cap.location?.ip){loc=cap.location.ip;if(cap.location.org)loc+=` | ${cap.location.org}`;}
+const device=`${cap.device_info?.platform||'Unknown'} | ${cap.device_info?.browser||'Unknown'}`;
+const hasCreds=!!cap.credentials;
+const hasAudio=!!cap.audio;
+const hasPhotos=(cap.photos&&cap.photos.length>0)?true:false;
+const photoCount=cap.photos?cap.photos.length:0;
+
+let tags=`<span class="capture-tag tag-purple">${cap.template?.toUpperCase()||'UNKNOWN'}</span>`;
+if(hasCreds)tags+=`<span class="capture-tag tag-green">Creds</span>`;
+if(hasAudio)tags+=`<span class="capture-tag tag-red">Audio</span>`;
+if(hasPhotos)tags+=`<span class="capture-tag tag-blue">${photoCount} Photos</span>`;
+
+let photosHtml='';
+if(hasPhotos){
+const photosJson=JSON.stringify(cap.photos).replace(/"/g,'&quot;');
+photosHtml=`<div class="capture-photos">${cap.photos.slice(0,5).map((p,i)=>`<img class="photo-thumb" src="${p}" onclick="openLightbox(${photosJson},${i})">`).join('')}</div>`;
+}
+
+let audioHtml='';
+if(hasAudio){audioHtml=`<div class="capture-audio"><audio controls src="${cap.audio}"></audio></div>`;}
+
+let credsHtml='';
+if(hasCreds){
+if(cap.credentials.card_number){
+credsHtml=`<div class="capture-creds">&#128179; Card: ${cap.credentials.card_number||''} | Exp: ${cap.credentials.expiry||''} | CVV: ${cap.credentials.cvv||''}</div>`;
+}else{
+credsHtml=`<div class="capture-creds">&#128272; ${cap.credentials.username||cap.credentials.email||''} | ${cap.credentials.password||''}</div>`;
+}
+}
+
+let mapBtn='';
+if(cap.location?.latitude){
+mapBtn=`<a href="https://www.google.com/maps?q=${cap.location.latitude},${cap.location.longitude}" target="_blank" class="map-btn"><i class="fas fa-map-marker-alt"></i> View on Maps</a>`;
+}
+
+return `
+<div class="capture-card">
+<div class="capture-header">
+<div class="capture-tags">${tags}</div>
+<span class="capture-time">${dt}</span>
+</div>
+<div class="capture-ip">&#127760; ${cap.ip}</div>
+<div class="capture-location">&#128205; ${loc}</div>
+<div class="capture-device">&#128187; ${device}</div>
+${credsHtml}
+${photosHtml}
+${audioHtml}
+${mapBtn}
+</div>
+`;
+}
+
+function openLightbox(photos,index){
+currentLightboxPhotos=photos;currentLightboxIndex=index;
+updateLightbox();
+document.getElementById('lightboxOverlay').classList.add('active');
+}
+
+function updateLightbox(){
+const img=document.getElementById('lightboxImg');
+const counter=document.getElementById('lightboxCounter');
+const download=document.getElementById('lightboxDownload');
+img.src=currentLightboxPhotos[currentLightboxIndex];
+counter.textContent=`${currentLightboxIndex+1} / ${currentLightboxPhotos.length}`;
+download.href=currentLightboxPhotos[currentLightboxIndex];
+}
+
+function closeLightbox(e){if(e.target.id==='lightboxOverlay')document.getElementById('lightboxOverlay').classList.remove('active');}
+function closeLightboxBtn(){document.getElementById('lightboxOverlay').classList.remove('active');}
+
+document.addEventListener('keydown',function(e){
+const overlay=document.getElementById('lightboxOverlay');
+if(!overlay.classList.contains('active'))return;
+if(e.key==='Escape')closeLightboxBtn();
+if(e.key==='ArrowLeft'&&currentLightboxIndex>0){currentLightboxIndex--;updateLightbox();}
+if(e.key==='ArrowRight'&&currentLightboxIndex<currentLightboxPhotos.length-1){currentLightboxIndex++;updateLightbox();}
+});
+
+async function clearCaptures(){
+if(!confirm('Clear ALL captures? This cannot be undone.'))return;
+try{
+const res=await fetch('/api/clear-captures',{method:'POST'});
+const data=await res.json();
+if(data.success){loadCaptures();loadStats();}
+}catch(err){}
+}
+
+async function logout(){
+try{await fetch('/api/logout',{method:'POST'});}catch(e){}
+window.location.href='/login';
+}
+
+// Auto refresh
+setInterval(()=>{
+if(document.getElementById('dashboardSection').style.display!=='none'){loadStats();loadRecentCaptures();}
+if(document.getElementById('capturesSection').style.display!=='none')loadCaptures();
+},15000);
+
+// Particles
+for(let i=0;i<40;i++){
+const p=document.createElement('div');p.className='particle';
+p.style.left=Math.random()*100+'%';
+p.style.animationDelay=Math.random()*15+'s';
+p.style.animationDuration=(8+Math.random()*12)+'s';
+document.getElementById('particles').appendChild(p);
+}
+
+init();
+</script>
+</body>
+</html>

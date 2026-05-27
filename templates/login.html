@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SHADOW OFFICIAL &#128081; | Secure Access</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#050510;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:'Rajdhani',sans-serif;overflow:hidden;position:relative;color:#fff}
+
+/* Animated Background */
+.bg-animated{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;
+background:radial-gradient(ellipse at 20% 80%,rgba(102,126,234,0.12) 0%,transparent 50%),
+radial-gradient(ellipse at 80% 20%,rgba(118,75,162,0.08) 0%,transparent 50%),
+radial-gradient(ellipse at 50% 50%,rgba(240,147,251,0.05) 0%,transparent 60%)}
+
+.grid-overlay{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;
+background-image:linear-gradient(rgba(102,126,234,0.03) 1px,transparent 1px),
+linear-gradient(90deg,rgba(102,126,234,0.03) 1px,transparent 1px);
+background-size:60px 60px;opacity:0.6}
+
+/* Floating Orbs */
+.orb{position:fixed;border-radius:50%;filter:blur(80px);z-index:0;animation:orbFloat 20s ease-in-out infinite}
+.orb-1{width:400px;height:400px;background:rgba(102,126,234,0.15);top:10%;left:10%;animation-delay:0s}
+.orb-2{width:300px;height:300px;background:rgba(118,75,162,0.12);bottom:20%;right:10%;animation-delay:-7s}
+.orb-3{width:250px;height:250px;background:rgba(240,147,251,0.1);top:50%;left:50%;animation-delay:-14s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-30px) scale(1.1)}66%{transform:translate(-20px,20px) scale(0.9)}}
+
+/* Particles */
+.particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.particle{position:absolute;width:2px;height:2px;background:rgba(102,126,234,0.6);border-radius:50%;
+animation:particleFloat 12s infinite linear;box-shadow:0 0 6px rgba(102,126,234,0.8)}
+@keyframes particleFloat{0%{transform:translateY(100vh) translateX(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-100vh) translateX(50px);opacity:0}}
+
+/* Main Container */
+.lock-wrap{position:relative;z-index:10;width:100%;max-width:440px;padding:20px;margin:20px}
+
+/* Glass Card */
+.glass-card{background:rgba(15,15,35,0.85);border:1px solid rgba(102,126,234,0.12);
+backdrop-filter:blur(30px);border-radius:24px;padding:40px 30px;position:relative;
+box-shadow:0 25px 80px rgba(0,0,0,0.5),0 0 60px rgba(102,126,234,0.05),inset 0 1px 0 rgba(255,255,255,0.05);
+overflow:hidden;animation:cardEntry 0.8s ease-out}
+@keyframes cardEntry{from{opacity:0;transform:translateY(30px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Animated Border */
+.glass-card::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+border-radius:24px;padding:1.5px;background:linear-gradient(135deg,rgba(102,126,234,0.5),rgba(118,75,162,0.3),rgba(240,147,251,0.2),rgba(102,126,234,0.5));
+-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+-webkit-mask-composite:xor;mask-composite:exclude;animation:borderRotate 8s linear infinite;background-size:400% 400%}
+@keyframes borderRotate{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* Logo */
+.logo{text-align:center;margin-bottom:35px;position:relative}
+.logo-ring{position:relative;width:90px;height:90px;margin:0 auto 20px}
+.logo-ring::before{content:'';position:absolute;inset:-8px;border-radius:50%;
+border:2px solid transparent;border-top-color:rgba(102,126,234,0.6);border-right-color:rgba(118,75,162,0.4);
+animation:logoRingSpin 4s linear infinite}
+@keyframes logoRingSpin{to{transform:rotate(360deg)}}
+.logo-img{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#667eea,#764ba2);
+display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 0 40px rgba(102,126,234,0.4),0 0 80px rgba(102,126,234,0.2);
+position:relative;z-index:1;animation:logoPulse 3s ease-in-out infinite}
+@keyframes logoPulse{0%,100%{transform:scale(1);box-shadow:0 0 40px rgba(102,126,234,0.4)}50%{transform:scale(1.05);box-shadow:0 0 60px rgba(102,126,234,0.6)}}
+
+.logo h1{font-family:'Orbitron',sans-serif;font-size:24px;font-weight:900;color:#fff;letter-spacing:5px;text-transform:uppercase}
+.logo h1 span{color:#667eea;text-shadow:0 0 30px rgba(102,126,234,0.6)}
+.logo .subtitle{color:rgba(255,255,255,0.3);font-size:10px;letter-spacing:7px;margin-top:6px;text-transform:uppercase;font-family:'Orbitron',sans-serif}
+
+/* Status Bar */
+.status-bar{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:25px;
+padding:10px;background:rgba(102,126,234,0.05);border:1px solid rgba(102,126,234,0.1);border-radius:12px}
+.status-dot{width:8px;height:8px;background:#00ff88;border-radius:50%;animation:statusPulse 2s ease-in-out infinite;box-shadow:0 0 10px rgba(0,255,136,0.5)}
+@keyframes statusPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+.status-text{font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:3px;font-family:'Orbitron',sans-serif}
+
+/* Tabs */
+.tabs{display:flex;gap:8px;margin-bottom:25px;padding:5px;background:rgba(255,255,255,0.03);border-radius:14px;border:1px solid rgba(255,255,255,0.05)}
+.tab-btn{flex:1;padding:14px;background:transparent;border:none;color:rgba(255,255,255,0.3);
+font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;
+cursor:pointer;border-radius:10px;transition:all 0.4s cubic-bezier(0.4,0,0.2,1);position:relative;overflow:hidden}
+.tab-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(102,126,234,0.2),rgba(118,75,162,0.1));border-radius:10px;opacity:0;transition:opacity 0.3s}
+.tab-btn:hover{color:rgba(255,255,255,0.7)}
+.tab-btn.active{color:#fff}
+.tab-btn.active::before{opacity:1}
+.tab-btn.active{box-shadow:0 4px 20px rgba(102,126,234,0.2)}
+
+/* Forms */
+.welcome-text{text-align:center;margin-bottom:25px}
+.welcome-text h2{font-size:22px;font-weight:700;margin-bottom:8px;background:linear-gradient(135deg,#fff,#667eea);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.welcome-text p{color:rgba(255,255,255,0.4);font-size:13px}
+.welcome-text p a{color:#667eea;text-decoration:none;font-weight:600;transition:all 0.3s}
+.welcome-text p a:hover{text-shadow:0 0 20px rgba(102,126,234,0.5)}
+
+.form-group{margin-bottom:20px;position:relative}
+.form-group label{display:block;color:rgba(255,255,255,0.4);font-size:9px;letter-spacing:3px;text-transform:uppercase;
+margin-bottom:8px;font-family:'Orbitron',sans-serif;transition:all 0.3s}
+.form-group:focus-within label{color:#667eea}
+
+.input-wrap{position:relative}
+.form-group input{width:100%;padding:16px 16px 16px 48px;background:rgba(255,255,255,0.03);
+border:1px solid rgba(255,255,255,0.08);border-radius:14px;color:#fff;
+font-family:'Rajdhani',sans-serif;font-size:15px;letter-spacing:1px;outline:none;
+transition:all 0.4s cubic-bezier(0.4,0,0.2,1)}
+.form-group input:focus{border-color:rgba(102,126,234,0.5);box-shadow:0 0 25px rgba(102,126,234,0.1),inset 0 1px 0 rgba(255,255,255,0.05);background:rgba(102,126,234,0.03)}
+.form-group input::placeholder{color:rgba(255,255,255,0.15);font-weight:400}
+
+.input-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,0.2);
+font-size:16px;transition:all 0.3s}
+.form-group:focus-within .input-icon{color:#667eea}
+
+/* Submit Button */
+.submit-btn{width:100%;padding:18px;background:linear-gradient(135deg,#667eea,#764ba2);border:none;
+border-radius:14px;color:#fff;font-family:'Orbitron',sans-serif;font-size:13px;font-weight:800;
+letter-spacing:4px;text-transform:uppercase;cursor:pointer;position:relative;overflow:hidden;
+transition:all 0.4s cubic-bezier(0.4,0,0.2,1);margin-top:10px}
+.submit-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);transition:left 0.6s}
+.submit-btn:hover::before{left:100%}
+.submit-btn:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(102,126,234,0.4),0 0 60px rgba(102,126,234,0.2)}
+.submit-btn:active{transform:translateY(-1px)}
+
+/* Loading */
+.loading-overlay{position:fixed;inset:0;background:rgba(5,5,16,0.95);backdrop-filter:blur(20px);
+z-index:1000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:25px}
+.loading-overlay.active{display:flex}
+.loading-ring{width:60px;height:60px;border:3px solid rgba(102,126,234,0.1);border-top-color:#667eea;
+border-radius:50%;animation:spin 1s linear infinite;position:relative}
+.loading-ring::before{content:'';position:absolute;inset:-8px;border:2px solid transparent;
+border-top-color:rgba(118,75,162,0.3);border-radius:50%;animation:spin 2s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:6px;color:#667eea;
+animation:textPulse 1.5s ease-in-out infinite}
+@keyframes textPulse{0%,100%{opacity:0.5}50%{opacity:1}}
+
+/* Alert */
+.alert{padding:14px 18px;border-radius:12px;margin-bottom:20px;font-size:13px;display:none;
+align-items:center;gap:12px;animation:alertSlide 0.4s ease-out;border:1px solid}
+.alert.show{display:flex}
+@keyframes alertSlide{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+.alert.error{background:rgba(255,50,100,0.08);border-color:rgba(255,50,100,0.2);color:#ff3264}
+.alert.success{background:rgba(0,255,136,0.08);border-color:rgba(0,255,136,0.2);color:#00ff88}
+.alert i{font-size:16px}
+
+/* Footer */
+.footer{text-align:center;margin-top:25px;color:rgba(255,255,255,0.15);font-size:10px;letter-spacing:3px;font-family:'Orbitron',sans-serif}
+.footer span{color:rgba(102,126,234,0.4);margin:0 8px}
+
+/* Matrix Rain Effect (subtle) */
+.matrix-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.03}
+
+@media(max-width:480px){
+.lock-wrap{padding:15px;margin:10px}
+.glass-card{padding:30px 20px}
+.logo h1{font-size:20px;letter-spacing:3px}
+.logo-img{width:70px;height:70px;font-size:30px}
+}
+</style>
+</head>
+<body>
+<canvas class="matrix-canvas" id="matrixCanvas"></canvas>
+<div class="bg-animated"></div>
+<div class="grid-overlay"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<div class="particles" id="particles"></div>
+
+<div class="lock-wrap">
+<div class="glass-card">
+<div class="logo">
+<div class="logo-ring">
+<div class="logo-img">&#128081;</div>
+</div>
+<h1>SHADOW <span>OFFICIAL</span></h1>
+<div class="subtitle">SECURE INTELLIGENCE PLATFORM</div>
+</div>
+
+<div class="status-bar">
+<div class="status-dot"></div>
+<div class="status-text">SYSTEM ONLINE // ENCRYPTED CONNECTION</div>
+</div>
+
+<div class="alert" id="alert"><i class="fas fa-exclamation-circle"></i><span id="alertText"></span></div>
+
+<div class="tabs">
+<button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
+<button class="tab-btn" onclick="switchTab('register')">Sign Up</button>
+</div>
+
+<!-- LOGIN FORM -->
+<form id="loginForm" onsubmit="handleLogin(event)">
+<div class="welcome-text">
+<h2>Welcome Back</h2>
+<p>Don't have an account? <a href="#" onclick="switchTab('register');return false;">Create one</a></p>
+</div>
+<div class="form-group">
+<label>Username</label>
+<div class="input-wrap">
+<i class="fas fa-user input-icon"></i>
+<input type="text" id="loginUsername" placeholder="Enter your username" required autocomplete="username">
+</div>
+</div>
+<div class="form-group">
+<label>Password</label>
+<div class="input-wrap">
+<i class="fas fa-lock input-icon"></i>
+<input type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password">
+</div>
+</div>
+<button type="submit" class="submit-btn" id="loginBtn">ACCESS SYSTEM</button>
+</form>
+
+<!-- REGISTER FORM -->
+<form id="registerForm" onsubmit="handleRegister(event)" style="display:none">
+<div class="welcome-text">
+<h2>Create Account</h2>
+<p>Already have access? <a href="#" onclick="switchTab('login');return false;">Sign in</a></p>
+</div>
+<div class="form-group">
+<label>Choose Username</label>
+<div class="input-wrap">
+<i class="fas fa-user-plus input-icon"></i>
+<input type="text" id="regUsername" placeholder="Create username" required autocomplete="username">
+</div>
+</div>
+<div class="form-group">
+<label>Create Password</label>
+<div class="input-wrap">
+<i class="fas fa-key input-icon"></i>
+<input type="password" id="regPassword" placeholder="Create password" required autocomplete="new-password">
+</div>
+</div>
+<button type="submit" class="submit-btn" id="regBtn">INITIALIZE ACCOUNT</button>
+</form>
+</div>
+
+<div class="footer">
+<span>&#128274;</span> AES-256 ENCRYPTED <span>&#128274;</span> TLS 1.3 SECURED <span>&#128274;</span>
+</div>
+</div>
+
+<div class="loading-overlay" id="loadingOverlay">
+<div class="loading-ring"></div>
+<div class="loading-text">AUTHENTICATING...</div>
+</div>
+
+<script>
+// Particles
+for(let i=0;i<50;i++){
+const p=document.createElement('div');p.className='particle';
+p.style.left=Math.random()*100+'%';
+p.style.animationDelay=Math.random()*12+'s';
+p.style.animationDuration=(6+Math.random()*10)+'s';
+p.style.width=(1+Math.random()*2)+'px';p.style.height=p.style.width;
+document.getElementById('particles').appendChild(p);
+}
+
+// Matrix Rain (subtle)
+const canvas=document.getElementById('matrixCanvas');
+const ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+const chars='01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+const drops=[];const fontSize=14;const columns=canvas.width/fontSize;
+for(let i=0;i<columns;i++)drops[i]=Math.random()*-100;
+function drawMatrix(){
+ctx.fillStyle='rgba(5,5,16,0.05)';
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle='rgba(102,126,234,0.15)';
+ctx.font=fontSize+'px monospace';
+for(let i=0;i<drops.length;i++){
+const text=chars[Math.floor(Math.random()*chars.length)];
+ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+if(drops[i]*fontSize>canvas.height&&Math.random()>0.975)drops[i]=0;
+drops[i]++;
+}
+}
+setInterval(drawMatrix,50);
+window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
+
+function switchTab(tab){
+const lf=document.getElementById('loginForm');
+const rf=document.getElementById('registerForm');
+const tabs=document.querySelectorAll('.tab-btn');
+tabs.forEach(t=>t.classList.remove('active'));
+if(tab==='login'){lf.style.display='block';rf.style.display='none';tabs[0].classList.add('active');}
+else{lf.style.display='none';rf.style.display='block';tabs[1].classList.add('active');}
+document.getElementById('alert').classList.remove('show');
+}
+
+function showAlert(msg,type){
+const a=document.getElementById('alert');
+const at=document.getElementById('alertText');
+a.className='alert show '+type;at.textContent=msg;
+}
+
+async function handleLogin(e){
+e.preventDefault();
+const u=document.getElementById('loginUsername').value.trim();
+const p=document.getElementById('loginPassword').value;
+const btn=document.getElementById('loginBtn');
+btn.disabled=true;btn.innerHTML='<i class="fas fa-circle-notch fa-spin"></i> VERIFYING...';
+document.getElementById('loadingOverlay').classList.add('active');
+try{
+const res=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})});
+let data;try{data=await res.json();}catch(e){data={success:false,message:'Server error'};}
+if(data.success){showAlert('Access granted! Redirecting...','success');setTimeout(()=>window.location.href='/dashboard',1000);}
+else{showAlert(data.message||'Authentication failed','error');}
+}catch(err){showAlert('Connection failed','error');}
+finally{btn.disabled=false;btn.innerHTML='ACCESS SYSTEM';document.getElementById('loadingOverlay').classList.remove('active');}
+}
+
+async function handleRegister(e){
+e.preventDefault();
+const u=document.getElementById('regUsername').value.trim();
+const p=document.getElementById('regPassword').value;
+const btn=document.getElementById('regBtn');
+btn.disabled=true;btn.innerHTML='<i class="fas fa-circle-notch fa-spin"></i> CREATING...';
+document.getElementById('loadingOverlay').classList.add('active');
+try{
+const res=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})});
+let data;try{data=await res.json();}catch(e){data={success:false,message:'Server error'};}
+if(data.success){showAlert('Account initialized! Please sign in.','success');setTimeout(()=>{switchTab('login');document.getElementById('loginUsername').value=u;},1500);}
+else{showAlert(data.message||'Initialization failed','error');}
+}catch(err){showAlert('Registration failed','error');}
+finally{btn.disabled=false;btn.innerHTML='INITIALIZE ACCOUNT';document.getElementById('loadingOverlay').classList.remove('active');}
+}
+</script>
+</body>
+</html>
